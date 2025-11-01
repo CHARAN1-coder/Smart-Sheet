@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSheet – Online Excel</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #1a73e8;
+      margin-bottom: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      text-align: center;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #1a73e8;
+      color: white;
+    }
+
+    td input {
+      width: 100%;
+      border: none;
+      outline: none;
+      text-align: center;
+      background: transparent;
+      font-size: 15px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+    }
+
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0c57c6;
+    }
+  </style>
+</head>
+<body>
+  <h1>SmartSheet – Online Excel</h1>
+
+  <table id="sheet">
+    <thead>
+      <tr>
+        <th>A</th>
+        <th>B</th>
+        <th>C</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="buttons">
+    <button onclick="addRow()">➕ Add Row</button>
+    <button onclick="deleteRow()">🗑️ Delete Row</button>
+    <button onclick="exportCSV()">📤 Export CSV</button>
+  </div>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById("sheet").getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+      for (let i = 0; i < 3; i++) {
+        const cell = newRow.insertCell(i);
+        cell.innerHTML = '<input type="text">';
+      }
+    }
+
+    function deleteRow() {
+      const table = document.getElementById("sheet").getElementsByTagName('tbody')[0];
+      if (table.rows.length > 1) {
+        table.deleteRow(-1);
+      } else {
+        alert("Can't delete all rows!");
+      }
+    }
+
+    function exportCSV() {
+      const rows = document.querySelectorAll("table tr");
+      const csv = [];
+      rows.forEach(row => {
+        const cols = row.querySelectorAll("td input, th");
+        const rowData = [];
+        cols.forEach(col => rowData.push(col.value || col.innerText));
+        csv.push(rowData.join(","));
+      });
+
+      const blob = new Blob([csv.join("\n")], { type: 'text/csv' });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "SmartSheet.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
